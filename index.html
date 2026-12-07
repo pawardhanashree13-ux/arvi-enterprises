@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arvi Enterprises | Online Services & Stationery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8fafc;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: #123c69;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #facc15;
+}
+
+/* HERO SECTION */
+
+.hero {
+    background: linear-gradient(120deg, #123c69, #2563a6);
+    color: white;
+    padding: 75px 7%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: #22c55e;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* COMMON SECTION */
+
+section {
+    padding: 55px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 29px;
+    margin-bottom: 12px;
+    color: #123c69;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* SERVICES */
+
+.services-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.service {
+    background: white;
+    margin-bottom: 13px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.service-header {
+    padding: 17px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: #123c69;
+}
+
+.service-header:hover {
+    background: #eff6ff;
+}
+
+.arrow {
+    font-size: 20px;
+}
+
+.service-content {
+    display: none;
+    padding: 18px 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.service-content.active {
+    display: block;
+}
+
+.service-content h4 {
+    margin-bottom: 10px;
+}
+
+.service-content ul {
+    padding-left: 22px;
+    margin-bottom: 17px;
+}
+
+.service-content li {
+    margin-bottom: 6px;
+}
+
+.whatsapp-btn {
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    padding: 11px 17px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.note {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 12px;
+}
+
+/* INQUIRY FORM */
+
+.inquiry {
+    background: #eff6ff;
+}
+
+.form-container {
+    background: white;
+    max-width: 600px;
+    padding: 30px;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.form-container label {
+    display: block;
+    margin: 13px 0 6px;
+    font-weight: bold;
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.form-container textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:hover,
+.whatsapp-btn:hover {
+    background: #16a34a;
+}
+
+/* FOOTER */
+
+footer {
+    background: #123c69;
+    color: white;
+    padding: 40px 7% 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+footer h3 {
+    margin-bottom: 12px;
+}
+
+footer p,
+footer a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+footer a:hover {
+    color: #facc15;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #456789;
+    margin-top: 30px;
+    padding-top: 18px;
+    font-size: 13px;
+}
+
+/* FLOATING WHATSAPP */
+
+.floating-whatsapp {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #25D366;
+    color: white;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 29px;
+    text-decoration: none;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    z-index: 999;
+}
+
+.floating-whatsapp:hover {
+    background: #16a34a;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero {
+        padding: 55px 5%;
+    }
+
+    section {
+        padding: 40px 5%;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">Arvi Enterprises</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Document Services</a>
+        <a href="#inquiry">Contact</a>
+        <a href="#footer">About Us</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <h1>Welcome to Arvi Enterprises</h1>
+
+    <p>
+        Your One-Stop Solution for Document Services,
+        Xerox, Printing and Stationery.
+    </p>
+
+    <a href="#services" class="main-btn">
+        Explore Our Services
+    </a>
+</section>
+
+<!-- DOCUMENT SERVICES -->
+
+<section id="services">
+
+    <h2 class="section-title">Government & Document Services</h2>
+
+    <p class="section-subtitle">
+        Select a service to check the required documents
+        and apply through WhatsApp.
+    </p>
+
+    <div class="services-container" id="servicesList">
+
+        <!-- SERVICES GENERATED USING JAVASCRIPT -->
+
+    </div>
+
+    <p class="note" style="text-align:center">
+        Note: Document requirements may vary depending on
+        government rules and individual applications.
+        Please confirm before submitting documents.
+    </p>
+
+</section>
+
+<!-- QUICK ORDER FORM -->
+
+<section class="inquiry" id="inquiry">
+
+    <h2 class="section-title">Quick Order / Custom Inquiry</h2>
+
+    <p class="section-subtitle">
+        Send us your requirements directly on WhatsApp.
+    </p>
+
+    <div class="form-container">
+
+        <form id="inquiryForm">
+
+            <label for="customerName">Customer Name</label>
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="serviceNeeded">Service Needed</label>
+
+            <select id="serviceNeeded" required>
+
+                <option value="">Select a service</option>
+
+                <option value="Stationery Order">
+                    Stationery Order
+                </option>
+
+                <option value="Xerox & Print">
+                    Xerox & Print
+                </option>
+
+                <option value="Document Service">
+                    Document Service
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+            <label for="details">Details / Message</label>
+
+            <textarea
+                id="details"
+                placeholder="Write your requirements here..."
+                required
+            ></textarea>
+
+            <button type="submit" class="submit-btn">
+                Send Inquiry on WhatsApp
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="footer">
+
+    <div class="footer-container">
+
+        <div>
+            <h3>Arvi Enterprises</h3>
+
+            <p>
+                Your trusted destination for
+                stationery, printing and government
+                document assistance.
+            </p>
+        </div>
+
+        <div>
+            <h3>Shop Timings</h3>
+
+            <p>Monday - Saturday</p>
+            <p>Morning: 9:00 AM - 1:00 PM</p>
+            <p>Evening: 4:00 PM - 9:00 PM</p>
+            <p>Sunday: Contact for availability</p>
+        </div>
+
+        <div>
+            <h3>Location</h3>
+
+            <p>Dombivli, Maharashtra, India</p>
+            <p>Exact shop address: Update Here</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+
+            <p><a href="#home">Home</a></p>
+            <p><a href="#services">Document Services</a></p>
+            <p><a href="#inquiry">Send Inquiry</a></p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Arvi Enterprises. All Rights Reserved.
+    </div>
+
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+
+<a
+    href="#"
+    class="floating-whatsapp"
+    id="floatingWhatsApp"
+    aria-label="Chat with us on WhatsApp"
+>
+    ☎
+</a>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/*
+==================================================
+IMPORTANT WHATSAPP SETTINGS
+
+Replace 919372933998 with your actual WhatsApp
+number, including country code.
+
+India country code = 91
+
+Example:
+919876543210
+
+Do not use +, spaces or dashes.
+==================================================
+*/
+
+const WHATSAPP_NUMBER = "919372933998";
+
+
+// DOCUMENT SERVICES DATA
+
+const services = [
+
+    {
+        name: "New PAN Card",
+        documents: [
+            "Aadhaar Card",
+            "Passport Size Photograph",
+            "Mobile Number Linked with Aadhaar",
+            "Email ID"
+        ]
+    },
+
+    {
+        name: "Domicile Certificate",
+        documents: [
+            "Aadhaar Card",
+            "Ration Card",
+            "Residence Proof",
+            "School Leaving Certificate / Birth Certificate",
+            "Passport Size Photograph",
+            "Mobile Number"
+        ]
+    },
+
+    {
+        name: "Income Certificate",
+        documents: [
+            "Aadhaar Card",
+            "Ration Card",
+            "Income Proof / Salary Certificate",
+            "Residence Proof",
+            "Passport Size Photograph",
+            "Self Declaration, if applicable"
+        ]
+    },
+
+    {
+        name: "Udyam Registration",
+        documents: [
+            "Aadhaar Number of Proprietor",
+            "Aadhaar-linked Mobile Number for OTP",
+            "PAN Card",
+            "Business Name",
+            "Business Address",
+            "Bank Account Details",
+            "Business Activity Details"
+        ]
+    },
+
+    {
+        name: "Passport Application",
+        documents: [
+            "Aadhaar Card or Other Accepted Address Proof",
+            "Proof of Date of Birth",
+            "PAN Card, if applicable",
+            "Passport Size Photograph, if required",
+            "Mobile Number",
+            "Email ID"
+        ]
+    },
+
+    {
+        name: "Voter ID Card",
+        documents: [
+            "Aadhaar Card or Other Accepted Identity Proof",
+            "Address Proof",
+            "Date of Birth Proof",
+            "Recent Photograph",
+            "Mobile Number"
+        ]
+    },
+
+    {
+        name: "Senior Citizen Certificate",
+        documents: [
+            "Aadhaar Card",
+            "Age Proof",
+            "Address Proof",
+            "Passport Size Photograph",
+            "Mobile Number"
+        ]
+    }
+
+];
+
+
+// CREATE SERVICE ACCORDION
+
+const servicesList = document.getElementById("servicesList");
+
+services.forEach((service, index) => {
+
+    const serviceBox = document.createElement("div");
+
+    serviceBox.className = "service";
+
+    const header = document.createElement("div");
+
+    header.className = "service-header";
+
+    header.innerHTML = `
+        <span>${service.name}</span>
+        <span class="arrow">+</span>
+    `;
+
+    const content = document.createElement("div");
+
+    content.className = "service-content";
+
+    const heading = document.createElement("h4");
+
+    heading.textContent = "Required Documents:";
+
+    const list = document.createElement("ul");
+
+    service.documents.forEach(doc => {
+
+        const li = document.createElement("li");
+
+        li.textContent = doc;
+
+        list.appendChild(li);
+
+    });
+
+    const applyButton = document.createElement("a");
+
+    applyButton.className = "whatsapp-btn";
+
+    applyButton.textContent = "Apply / Send Docs on WhatsApp";
+
+    applyButton.href = "#";
+
+    applyButton.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        const message =
+            `Hello Arvi Enterprises!\n\n` +
+            `I want to apply for: ${service.name}\n\n` +
+            `Please guide me regarding the documents and application process.`;
+
+        openWhatsApp(message);
+
+    });
+
+    content.appendChild(heading);
+    content.appendChild(list);
+    content.appendChild(applyButton);
+
+    header.addEventListener("click", function() {
+
+        const isOpen = content.classList.contains("active");
+
+        // Close all other services
+
+        document.querySelectorAll(".service-content").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        document.querySelectorAll(".arrow").forEach(item => {
+            item.textContent = "+";
+        });
+
+        // Open selected service
+
+        if (!isOpen) {
+
+            content.classList.add("active");
+
+            header.querySelector(".arrow").textContent = "−";
+
+        }
+
+    });
+
+    serviceBox.appendChild(header);
+    serviceBox.appendChild(content);
+
+    servicesList.appendChild(serviceBox);
+
+});
+
+
+// WHATSAPP MESSAGE FUNCTION
+
+function openWhatsApp(message) {
+
+    const url =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank");
+
+}
+
+
+// QUICK INQUIRY FORM
+
+document.getElementById("inquiryForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("customerName").value.trim();
+
+    const service =
+        document.getElementById("serviceNeeded").value;
+
+    const details =
+        document.getElementById("details").value.trim();
+
+    if (!name || !service || !details) {
+
+        alert("Please fill in all the details.");
+
+        return;
+
+    }
+
+    const message =
+        `Hello Arvi Enterprises!\n\n` +
+        `Customer Name: ${name}\n` +
+        `Service Needed: ${service}\n` +
+        `Details: ${details}\n\n` +
+        `Please contact me regarding this inquiry.`;
+
+    openWhatsApp(message);
+
+});
+
+
+// FLOATING WHATSAPP BUTTON
+
+document.getElementById("floatingWhatsApp")
+.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    openWhatsApp(
+        "Hello Arvi Enterprises! I would like to know more about your services."
+    );
+
+});
+
+</script>
+
+</body>
+</html>
